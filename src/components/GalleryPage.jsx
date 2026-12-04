@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { GALLERY_EVENTS } from '../data/galleryEvents.js';
 import { PinkBandSvg } from './GallerySvg.jsx';
 import GalleryDossier from './GalleryDossier.jsx';
@@ -10,7 +12,7 @@ import doodleCircle from '../assets/svg/doodle-circle.svg';
 import doodleRight from '../assets/svg/doodle-right.svg';
 import doodleTriangle from '../assets/svg/doodle-triangle.svg';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 const WIPE_L_TO_R = 'inset(-12% 106% -12% -12%)';
 const WIPE_R_TO_L = 'inset(-12% -12% -12% 106%)';
@@ -176,9 +178,19 @@ export default function GalleryPage({ onNavigate }) {
         setActiveProgressIndex(bestIdx);
       };
 
-      // Scroll progress ruler line drawing progress + active node sync
+      // Scroll progress ruler line drawing progress + pin + active node sync
       const rulerTrack = root.querySelector('.gallery-ruler__fill');
+      const rulerEl = root.querySelector('.gallery-ruler');
       const gridScope = root.querySelector('.gallery-archive');
+      if (rulerEl && gridScope && window.innerWidth > 900) {
+        ScrollTrigger.create({
+          trigger: gridScope,
+          start: 'top 118px',
+          end: 'bottom 80%',
+          pin: rulerEl,
+          pinSpacing: false,
+        });
+      }
       if (rulerTrack && gridScope) {
         gsap.set(rulerTrack, { strokeDasharray: 100, strokeDashoffset: 100 });
         gsap.to(rulerTrack, {
@@ -377,12 +389,24 @@ export default function GalleryPage({ onNavigate }) {
   }, [activeProgressIndex]);
 
   useEffect(() => {
+    ScrollSmoother.get()?.scrollTop(0);
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    ScrollSmoother.get()?.paused(Boolean(inspectedEvent));
+    return () => ScrollSmoother.get()?.paused(false);
+  }, [inspectedEvent]);
+
   const handleRulerJump = (indexLabel) => {
     const el = document.getElementById(`event-${indexLabel}`);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!el) return;
+    const smoother = ScrollSmoother.get();
+    if (smoother) {
+      smoother.scrollTo(el, true, 'center center');
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   };
 
   const event1 = GALLERY_EVENTS[0];
@@ -517,14 +541,16 @@ export default function GalleryPage({ onNavigate }) {
         </div>
       </section>
 
-      {inspectedEvent && (
-        <GalleryDossier
-          event={inspectedEvent}
-          totalCount={GALLERY_EVENTS.length}
-          onClose={handleCloseDossier}
-          onStep={handleStepDossier}
-        />
-      )}
+      {inspectedEvent &&
+        createPortal(
+          <GalleryDossier
+            event={inspectedEvent}
+            totalCount={GALLERY_EVENTS.length}
+            onClose={handleCloseDossier}
+            onStep={handleStepDossier}
+          />,
+          document.body,
+        )}
     </main>
   );
 }

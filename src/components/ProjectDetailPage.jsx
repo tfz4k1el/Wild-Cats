@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { PROJECTS_LIST } from '../data/projectsData.js';
 
 const STENCIL_CLOSED = 'polygon(0% 0%, 0% 0%, -14% 100%, -14% 100%)';
@@ -18,7 +20,9 @@ export default function ProjectDetailPage({ projectSlug, onNavigate }) {
   const nextProject = PROJECTS_LIST[(projectIndex + 1) % PROJECTS_LIST.length];
 
   useEffect(() => {
+    ScrollSmoother.get()?.scrollTop(0);
     window.scrollTo(0, 0);
+    ScrollTrigger.refresh();
   }, [projectSlug]);
 
   // Graffiti stencil-mask wipes and brushstroke frame draw (no fade, no displacement)

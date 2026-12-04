@@ -29,13 +29,21 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--black); overflow-x: clip; scroll-behavior: smooth; }
+html { background: var(--black); overflow-x: clip; }
 body {
   margin: 0;
   background: var(--black);
   color: var(--white);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+#smooth-wrapper {
+  width: 100%;
+  overflow-x: clip;
+}
+#smooth-content {
+  width: 100%;
+  will-change: transform;
 }
 img, svg { display: block; }
 a { color: inherit; text-decoration: none; }

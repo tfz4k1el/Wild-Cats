@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ALL_NAV_LINKS, NAV_LEFT_LINKS, NAV_RIGHT_LINKS } from '../data/navigation.js';
 
 export default function Header({ currentPage = 'home', onNavigate }) {
@@ -29,8 +30,10 @@ export default function Header({ currentPage = 'home', onNavigate }) {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
+    ScrollSmoother.get()?.paused(menuOpen);
     return () => {
       document.body.style.overflow = '';
+      ScrollSmoother.get()?.paused(false);
     };
   }, [menuOpen]);
 

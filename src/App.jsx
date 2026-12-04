@@ -1,5 +1,7 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { useStudioAnimations } from './hooks/useStudioAnimations.js';
 import { BurstDefs, IconDefs } from './components/SvgDefs.jsx';
 import Header from './components/Header.jsx';
@@ -10,6 +12,8 @@ import Process from './components/Process.jsx';
 import Services from './components/Services.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 const GalleryPage = lazy(() => import('./components/GalleryPage.jsx'));
 const ProjectsPage = lazy(() => import('./components/ProjectsPage.jsx'));
@@ -31,8 +35,30 @@ export default function App() {
   const { page, detailSlug } = route;
   const pendingAnchorRef = useRef(null);
   const appRef = useRef(null);
+  const smootherRef = useRef(null);
 
   useStudioAnimations(appRef, page);
+
+  // GSAP ScrollSmoother across the app (respects reduced motion)
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      smootherRef.current = ScrollSmoother.create({
+        wrapper: '#smooth-wrapper',
+        content: '#smooth-content',
+        smooth: 1.15,
+        smoothTouch: 0.1,
+        effects: true,
+      });
+
+      return () => {
+        smootherRef.current?.kill();
+        smootherRef.current = null;
+      };
+    });
+
+    return () => mm.revert();
+  }, []);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -45,6 +71,7 @@ export default function App() {
       const next = parseRouteFromHash();
       setRoute(next);
       if (next.page !== 'home') {
+        smootherRef.current?.scrollTop(0);
         window.scrollTo(0, 0);
       }
     };
@@ -53,14 +80,23 @@ export default function App() {
   }, []);
 
   const scrollToTarget = useCallback((target) => {
+    const smoother = smootherRef.current || ScrollSmoother.get();
     if (!target || target === '#' || target === '#/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (smoother) {
+        smoother.scrollTo(0, true);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       return;
     }
     const id = target.replace(/^#/, '');
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (smoother) {
+        smoother.scrollTo(el, true, 'top 96px');
+      } else {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   }, []);
 
@@ -79,7 +115,8 @@ export default function App() {
               ? { page: 'projects', detailSlug: null }
               : { page: 'gallery-detail', detailSlug: target.slice('#/gallery/'.length) };
         setRoute(nextRoute);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        smootherRef.current?.scrollTop(0);
+        window.scrollTo(0, 0);
         return;
       }
 
@@ -94,6 +131,13 @@ export default function App() {
     },
     [page, scrollToTarget],
   );
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [page, detailSlug]);
 
   useEffect(() => {
     if (page === 'home' && pendingAnchorRef.current) {
@@ -119,30 +163,35 @@ export default function App() {
       <BurstDefs />
       <Header currentPage={page} onNavigate={handleNavigate} />
 
-      {page === 'gallery' ? (
-        <Suspense fallback={<main className="projects-page" />}>
-          <ProjectsPage onNavigate={handleNavigate} />
-        </Suspense>
-      ) : page === 'projects' ? (
-        <Suspense fallback={<main className="gallery-page" />}>
-          <GalleryPage onNavigate={handleNavigate} />
-        </Suspense>
-      ) : page === 'gallery-detail' ? (
-        <Suspense fallback={<main className="project-detail" />}>
-          <ProjectDetailPage projectSlug={detailSlug} onNavigate={handleNavigate} />
-        </Suspense>
-      ) : (
-        <>
-          <Hero />
-          <Projects onNavigate={handleNavigate} />
-          <Talk onNavigate={handleNavigate} />
-          <Process />
-          <Services />
-          <Contact />
-        </>
-      )}
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
+          {page === 'gallery' ? (
+            <Suspense fallback={<main className="projects-page" />}>
+              <ProjectsPage onNavigate={handleNavigate} />
+            </Suspense>
+          ) : page === 'projects' ? (
+            <Suspense fallback={<main className="gallery-page" />}>
+              <GalleryPage onNavigate={handleNavigate} />
+            </Suspense>
+          ) : page === 'gallery-detail' ? (
+            <Suspense fallback={<main className="project-detail" />}>
+              <ProjectDetailPage projectSlug={detailSlug} onNavigate={handleNavigate} />
+            </Suspense>
+          ) : (
+            <>
+              <Hero />
+              <Projects onNavigate={handleNavigate} />
+              <Talk onNavigate={handleNavigate} />
+              <Process />
+              <Services />
+              <Contact />
+            </>
+          )}
 
-      <Footer onNavigate={handleNavigate} />
+          <Footer onNavigate={handleNavigate} />
+        </div>
+      </div>
+
       <IconDefs />
     </div>
   );

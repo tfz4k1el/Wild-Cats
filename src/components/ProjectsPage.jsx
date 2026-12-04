@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { MANGA_CANVAS, PROJECTS_LIST } from '../data/projectsData.js';
 
 const STENCIL_CLOSED = 'polygon(0% 0%, 0% 0%, -14% 100%, -14% 100%)';
@@ -13,7 +15,9 @@ export default function ProjectsPage({ onNavigate }) {
   const activeId = hoveredId ?? focusedId;
 
   useEffect(() => {
+    ScrollSmoother.get()?.scrollTop(0);
     window.scrollTo(0, 0);
+    ScrollTrigger.refresh();
   }, []);
 
   // Graffiti stencil-mask wipe & brushstroke draw animations (zero fade, zero displacement)
