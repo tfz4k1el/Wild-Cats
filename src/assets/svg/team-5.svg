@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#121212"/>
+  <path d="M200 32L236 122L332 108L268 182L346 248L248 258L242 356L176 280L88 326L116 228L34 172L126 142L108 46L194 98L200 32Z" fill="#F73463" fill-opacity="0.22"/>
+  <!-- Curly Hair -->
+  <circle cx="148" cy="144" r="36" fill="#000" stroke="#fff" stroke-width="5"/>
+  <circle cx="252" cy="144" r="36" fill="#000" stroke="#fff" stroke-width="5"/>
+  <circle cx="176" cy="108" r="38" fill="#000" stroke="#fff" stroke-width="5"/>
+  <circle cx="224" cy="108" r="38" fill="#000" stroke="#fff" stroke-width="5"/>
+  <circle cx="200" cy="96" r="38" fill="#000" stroke="#fff" stroke-width="5"/>
+  <!-- Turtleneck -->
+  <path d="M88 400C96 318 142 284 200 284C258 284 304 318 312 400H88Z" fill="#F73463" stroke="#000" stroke-width="8"/>
+  <rect x="170" y="244" width="60" height="46" rx="10" fill="#F73463" stroke="#000" stroke-width="7"/>
+  <!-- Face -->
+  <circle cx="200" cy="182" r="62" fill="#F5F5F5" stroke="#000" stroke-width="8"/>
+  <path d="M170 174C174 166 184 166 188 174" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <path d="M212 174C216 166 226 166 230 174" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <path d="M180 206C192 220 210 220 222 206" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Sketchbook -->
+  <g transform="translate(76 286) rotate(-10)">
+    <rect width="98" height="114" rx="6" fill="#fff" stroke="#000" stroke-width="7"/>
+    <path d="M18 30H78M18 52H64M18 74H72" stroke="#F73463" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

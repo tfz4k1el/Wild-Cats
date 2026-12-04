@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#000"/>
+  <path d="M0 176L400 120V268L0 314V176Z" fill="#F73463"/>
+  <!-- Wildcat Mascot -->
+  <path d="M108 400C114 322 152 288 200 288C248 288 286 322 292 400H108Z" fill="#fff" stroke="#000" stroke-width="8"/>
+  <!-- Cat Ears -->
+  <path d="M136 162L122 86L180 126" fill="#181818" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M264 162L278 86L220 126" fill="#181818" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M138 146L132 104L166 128" fill="#F73463"/>
+  <path d="M262 146L268 104L234 128" fill="#F73463"/>
+  <!-- Cat Head -->
+  <circle cx="200" cy="186" r="68" fill="#181818" stroke="#fff" stroke-width="7"/>
+  <!-- Crown -->
+  <path d="M168 112L178 76L200 96L222 76L232 112Z" fill="#F73463" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Eyes & Nose -->
+  <ellipse cx="176" cy="180" rx="10" ry="13" fill="#fff"/>
+  <ellipse cx="224" cy="180" rx="10" ry="13" fill="#fff"/>
+  <circle cx="176" cy="180" r="5" fill="#000"/>
+  <circle cx="224" cy="180" r="5" fill="#000"/>
+  <path d="M192 200H208L200 210L192 200Z" fill="#F73463"/>
+  <path d="M180 218C190 226 196 222 200 214C204 222 210 226 220 218" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <!-- Whiskers -->
+  <path d="M144 196H118M146 210H122M256 196H282M254 210H278" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>

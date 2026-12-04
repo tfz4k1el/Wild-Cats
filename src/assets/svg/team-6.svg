@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#ECECEC"/>
+  <!-- Poster Grid -->
+  <path d="M100 0V400M200 0V400M300 0V400M0 100H400M0 200H400M0 300H400" stroke="#000" stroke-opacity="0.12" stroke-width="3"/>
+  <rect x="260" y="38" width="94" height="94" fill="#F73463"/>
+  <!-- Hoodie -->
+  <path d="M74 400C86 300 132 256 200 256C268 256 314 300 326 400H74Z" fill="#000"/>
+  <path d="M132 248C122 146 144 88 200 88C256 88 278 146 268 248Z" fill="#1E1E1E" stroke="#000" stroke-width="8"/>
+  <!-- Face -->
+  <circle cx="200" cy="182" r="56" fill="#fff" stroke="#000" stroke-width="7"/>
+  <!-- Visor -->
+  <rect x="148" y="156" width="104" height="32" rx="14" fill="#F73463" stroke="#000" stroke-width="6"/>
+  <path d="M164 166H230" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M186 208C195 214 205 214 214 208" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Stylus -->
+  <path d="M270 356L338 240" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+  <path d="M270 356L338 240" stroke="#F73463" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#D9D9D9"/>
+  <path d="M40 40H360V360H40V40Z" stroke="#000" stroke-width="6" stroke-dasharray="14 10"/>
+  <path d="M0 300L400 220V400H0V300Z" fill="#F73463"/>
+  <!-- Jacket -->
+  <path d="M84 400C92 314 140 278 200 278C260 278 308 314 316 400H84Z" fill="#000"/>
+  <path d="M158 282L200 400L242 282" fill="#fff"/>
+  <!-- Neck & Face -->
+  <rect x="178" y="226" width="44" height="58" rx="12" fill="#fff" stroke="#000" stroke-width="8"/>
+  <path d="M138 172C138 128 164 102 200 102C236 102 262 128 262 172V194C262 228 234 250 200 250C166 250 138 228 138 194V172Z" fill="#fff" stroke="#000" stroke-width="8"/>
+  <!-- Hair -->
+  <path d="M136 156C136 102 172 78 214 84C250 88 272 114 264 156C246 132 216 124 182 134C160 140 148 148 136 156Z" fill="#000"/>
+  <!-- Headphones -->
+  <path d="M126 176C126 116 160 80 200 80C240 80 274 116 274 176" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <rect x="114" y="154" width="24" height="52" rx="10" fill="#F73463" stroke="#000" stroke-width="6"/>
+  <rect x="262" y="154" width="24" height="52" rx="10" fill="#F73463" stroke="#000" stroke-width="6"/>
+  <!-- Sunglasses -->
+  <rect x="150" y="162" width="44" height="26" rx="6" fill="#000"/>
+  <rect x="206" y="162" width="44" height="26" rx="6" fill="#000"/>
+  <path d="M194 172H206" stroke="#000" stroke-width="6"/>
+  <path d="M158 168L170 182" stroke="#F73463" stroke-width="4" stroke-linecap="round"/>
+  <path d="M214 168L226 182" stroke="#F73463" stroke-width="4" stroke-linecap="round"/>
+  <!-- Smile -->
+  <path d="M182 212H218" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F73463"/>
+  <path d="M0 0H180L110 400H0V0Z" fill="#000"/>
+  <circle cx="326" cy="82" r="24" fill="#fff"/>
+  <circle cx="72" cy="96" r="14" stroke="#F73463" stroke-width="5"/>
+  <!-- Torso -->
+  <path d="M88 400C96 318 142 282 200 282C258 282 304 318 312 400H88Z" fill="#181818" stroke="#000" stroke-width="8"/>
+  <path d="M164 284L200 342L236 284" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Hair back -->
+  <circle cx="200" cy="176" r="82" fill="#000"/>
+  <!-- Neck & Head -->
+  <rect x="178" y="230" width="44" height="54" rx="12" fill="#F2F2F2" stroke="#000" stroke-width="8"/>
+  <circle cx="200" cy="182" r="64" fill="#F2F2F2" stroke="#000" stroke-width="8"/>
+  <!-- Beanie -->
+  <path d="M138 152C142 104 166 84 200 84C234 84 258 104 262 152H138Z" fill="#D9D9D9" stroke="#000" stroke-width="8"/>
+  <rect x="130" y="140" width="140" height="24" rx="10" fill="#fff" stroke="#000" stroke-width="7"/>
+  <!-- Round Glasses -->
+  <circle cx="176" cy="188" r="20" fill="#fff" fill-opacity="0.25" stroke="#000" stroke-width="6"/>
+  <circle cx="224" cy="188" r="20" fill="#fff" fill-opacity="0.25" stroke="#000" stroke-width="6"/>
+  <path d="M196 188H204" stroke="#000" stroke-width="6"/>
+  <circle cx="176" cy="188" r="5" fill="#000"/>
+  <circle cx="224" cy="188" r="5" fill="#000"/>
+  <path d="M188 218C196 224 206 224 214 218" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Brush -->
+  <path d="M294 226L334 366" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+  <path d="M294 226L334 366" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M286 196C296 190 308 208 298 228C284 226 278 206 286 196Z" fill="#000"/>
+</svg>

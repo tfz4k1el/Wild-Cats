@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#181818"/>
+  <circle cx="310" cy="95" r="78" fill="#F73463"/>
+  <path d="M0 320L400 260V400H0V320Z" fill="#252525"/>
+  <!-- Shoulders / Hoodie -->
+  <path d="M78 400C84 316 132 276 200 276C268 276 316 316 322 400H78Z" fill="#D9D9D9" stroke="#000" stroke-width="8"/>
+  <path d="M150 282L200 322L250 282" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck & Head -->
+  <rect x="176" y="226" width="48" height="58" rx="14" fill="#E8E8E8" stroke="#000" stroke-width="8"/>
+  <circle cx="200" cy="176" r="68" fill="#F5F5F5" stroke="#000" stroke-width="8"/>
+  <!-- Backwards Cap -->
+  <path d="M132 158C136 112 168 88 208 88C248 88 272 114 270 154H132V158Z" fill="#F73463" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M132 146H92C84 146 80 158 92 162L134 160" fill="#000"/>
+  <!-- Eyes & Smirk -->
+  <circle cx="178" cy="178" r="6.5" fill="#000"/>
+  <circle cx="222" cy="178" r="6.5" fill="#000"/>
+  <path d="M184 206C196 216 212 214 222 204" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Spray Can -->
+  <g transform="translate(274 252) rotate(-14)">
+    <rect x="0" y="24" width="46" height="82" rx="8" fill="#F73463" stroke="#000" stroke-width="7"/>
+    <path d="M8 24L14 10H32L38 24" fill="#D9D9D9" stroke="#000" stroke-width="6"/>
+    <rect x="18" y="0" width="10" height="10" fill="#fff" stroke="#000" stroke-width="4"/>
+    <path d="M10 56H36" stroke="#000" stroke-width="6"/>
+  </g>
+</svg>
