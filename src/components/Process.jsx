@@ -59,12 +59,11 @@ export default function Process() {
   return (
     <section className="process" aria-label="The process">
       <div className="process__header">
-        <span className="process__eyebrow">[ HOW WE WORK ]</span>
         <h2 className="process__title">THE PROCESS</h2>
       </div>
 
       <div className="process__track">
-        {PROCESS_STEPS.map(({ id, step, tag, title, description, image, alt, imagePosition, slotClass, boxStyle }) => (
+        {PROCESS_STEPS.map(({ id, title, description, image, alt, imagePosition, slotClass, boxStyle }) => (
           <article key={id} className={`process__tile ${slotClass}`} style={boxStyle}>
             <div className="process__tile-stencil">
               <img
@@ -77,9 +76,6 @@ export default function Process() {
               />
               <div className="process__tile-scrim" aria-hidden="true" />
               <div className="process__tile-content">
-                <span className="process__tile-step">
-                  {step} // {tag}
-                </span>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </div>

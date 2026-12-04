@@ -151,11 +151,10 @@ export function useStudioAnimations(scopeRef, page) {
 
       // Process: directional stencil wipes across the 3 skewed panels
       gsap.fromTo(
-        ['.process__eyebrow', '.process__title'],
+        '.process__title',
         { clipPath: WIPE_LEFT_TO_RIGHT },
         {
           clipPath: WIPE_OPEN,
-          stagger: 0.08,
           duration: 0.55,
           ease: 'power3.out',
           clearProps: 'clipPath',

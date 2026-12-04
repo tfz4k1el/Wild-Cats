@@ -197,9 +197,6 @@ export default function GalleryDossier({ event, totalCount, onClose, onStep }) {
           {/* Text Second */}
           <div ref={detailsRef} className="gallery-dossier__body">
             <div className="gallery-dossier__headline">
-              <span className="gallery-dossier__tag">
-                [ {event.category} · {event.date} ]
-              </span>
               <h2 id="dossier-title">{event.title}</h2>
               <p className="gallery-dossier__subtitle">{event.subtitle}</p>
               <p className="gallery-dossier__notes">{event.fieldNotes}</p>

@@ -189,7 +189,6 @@ export default function ProjectsPage({ onNavigate }) {
 
           <div className="gallery-cta__content">
             <div className="gallery-cta__copy">
-              <span className="gallery-cta__tag">[ MURALS, APPAREL &amp; BRAND SPACES ]</span>
               <h2>HAVE A WALL OR DROP IN MIND?</h2>
             </div>
 

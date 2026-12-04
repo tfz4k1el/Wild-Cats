@@ -96,7 +96,6 @@ function EventCard({ event, variant = 'dark', onInspect, extraClass = '', doodle
         {/* 2. TEXT SECOND */}
         <div className="event-card__body">
           <div className="event-card__meta">
-            <span className="event-card__category">[ {event.category} ]</span>
             <span className="event-card__date">{event.date}</span>
           </div>
 
@@ -491,7 +490,6 @@ export default function GalleryPage({ onNavigate }) {
 
           <div className="gallery-cta__content">
             <div className="gallery-cta__copy">
-              <span className="gallery-cta__tag">[ LIVE PAINTING &amp; POP-UPS ]</span>
               <h2>BOOK THE COLLECTIVE FOR YOUR SPACE</h2>
             </div>
 

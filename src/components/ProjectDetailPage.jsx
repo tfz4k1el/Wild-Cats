@@ -98,7 +98,7 @@ export default function ProjectDetailPage({ projectSlug, onNavigate }) {
         </a>
 
         <span className="project-detail__counter">
-          [ {project.indexLabel} / 0{PROJECTS_LIST.length} — {project.category} ]
+          {project.indexLabel} / 0{PROJECTS_LIST.length}
         </span>
       </div>
 
