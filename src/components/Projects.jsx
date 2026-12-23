@@ -62,7 +62,8 @@ export default function Projects({ onNavigate }) {
         href="#/projects"
         onClick={(e) => onNavigate?.('#/projects', e)}
       >
-        <span>SEE ALL</span>
+        <span className="see-all__fill" aria-hidden="true" />
+        <span className="see-all__label">SEE ALL</span>
       </a>
     </section>
   );

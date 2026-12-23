@@ -100,10 +100,6 @@ export default function ProjectDetailPage({ projectSlug, onNavigate }) {
           <span className="project-detail__btn-fill" data-gsap-fill aria-hidden="true" />
           <span>← BACK TO GALLERY</span>
         </a>
-
-        <span className="project-detail__counter">
-          {project.indexLabel} / 0{PROJECTS_LIST.length}
-        </span>
       </div>
 
       <header className="project-detail__header">

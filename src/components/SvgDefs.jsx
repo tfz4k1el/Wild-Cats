@@ -15,6 +15,18 @@ export function BurstDefs() {
   );
 }
 
+// Hand-drawn close "X" strokes shared by the navigation toggle and sub-page close buttons (viewBox 0 0 48 44)
+export function InkCloseStrokes({ strokeClass }) {
+  return (
+    <>
+      <path className={`${strokeClass} ${strokeClass}--main`} d="M 9 9 Q 23 22.5 39 35" pathLength="100" />
+      <path className={`${strokeClass} ${strokeClass}--dry`} d="M 12 7.5 Q 25 20 36.5 33" pathLength="100" />
+      <path className={`${strokeClass} ${strokeClass}--main`} d="M 39 8 Q 23 22 8 36" pathLength="100" />
+      <path className={`${strokeClass} ${strokeClass}--dry`} d="M 41 10.5 Q 26 23.5 11 34.5" pathLength="100" />
+    </>
+  );
+}
+
 export function IconDefs() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">

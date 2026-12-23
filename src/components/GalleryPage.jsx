@@ -1,11 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { GALLERY_EVENTS } from '../data/galleryEvents.js';
 import { PinkBandSvg } from './GallerySvg.jsx';
-import GalleryDossier from './GalleryDossier.jsx';
 import doodleCrown from '../assets/svg/doodle-crown.svg';
 import doodleStar from '../assets/svg/doodle-star.svg';
 import doodleCircle from '../assets/svg/doodle-circle.svg';
@@ -23,7 +21,8 @@ const POLY_WIPE_OPEN = 'polygon(0% 0%, 114% 0%, 100% 100%, -14% 100%)';
 const SHADOW_REST_CLIP = 'inset(87% -2% -4% -2%)';
 const SHADOW_HOVER_CLIP = 'inset(-4% -4% -6% -4%)';
 
-function EventCard({ event, variant = 'dark', onInspect, extraClass = '', doodles = null }) {
+function EventCard({ event, variant = 'dark', onNavigate, extraClass = '', doodles = null }) {
+  const href = `#/projects/${event.id}`;
   const cardRef = useRef(null);
   const hoverTlRef = useRef(null);
 
@@ -68,15 +67,15 @@ function EventCard({ event, variant = 'dark', onInspect, extraClass = '', doodle
       data-wipe-to={event.frame.clipPolygon}
       className={['event-card', `event-card--${variant}`, extraClass].filter(Boolean).join(' ')}
     >
-      <button
-        type="button"
+      <a
+        href={href}
         className="event-card__trigger"
-        onClick={(e) => onInspect(event.id, e.currentTarget)}
+        onClick={(e) => onNavigate?.(href, e)}
         onMouseEnter={handleEnter}
         onMouseLeave={handleLeave}
         onFocus={handleEnter}
         onBlur={handleLeave}
-        aria-label={`Inspect event ${event.indexLabel}: ${event.title} — ${event.subtitle}`}
+        aria-label={`View project ${event.indexLabel}: ${event.title} — ${event.subtitle}`}
       >
         {/* 1. IMAGE FIRST */}
         <div
@@ -108,44 +107,14 @@ function EventCard({ event, variant = 'dark', onInspect, extraClass = '', doodle
           <p className="event-card__summary">{event.summary}</p>
           <p className="event-card__location">{event.location}</p>
         </div>
-      </button>
+      </a>
     </article>
   );
 }
 
-export default function GalleryPage({ onNavigate }) {
+export default function GalleryPage({ onNavigate, returnSlug = null }) {
   const pageRef = useRef(null);
-  const triggerElRef = useRef(null);
-  const [inspectedId, setInspectedId] = useState(null);
   const [activeProgressIndex, setActiveProgressIndex] = useState('01');
-
-  const inspectedEvent = useMemo(
-    () => GALLERY_EVENTS.find((ev) => ev.id === inspectedId) || null,
-    [inspectedId],
-  );
-
-  const handleInspect = useCallback((id, element) => {
-    triggerElRef.current = element || null;
-    setInspectedId(id);
-  }, []);
-
-  const handleCloseDossier = useCallback(() => {
-    setInspectedId(null);
-    requestAnimationFrame(() => {
-      triggerElRef.current?.focus();
-    });
-  }, []);
-
-  const handleStepDossier = useCallback(
-    (delta) => {
-      if (!inspectedId) return;
-      const idx = GALLERY_EVENTS.findIndex((ev) => ev.id === inspectedId);
-      if (idx === -1) return;
-      const nextIdx = (idx + delta + GALLERY_EVENTS.length) % GALLERY_EVENTS.length;
-      setInspectedId(GALLERY_EVENTS[nextIdx].id);
-    },
-    [inspectedId],
-  );
 
   // Scroll-driven GSAP wipes + stroke drawing progress for events, pink band, ruler & CTA
   useLayoutEffect(() => {
@@ -388,15 +357,27 @@ export default function GalleryPage({ onNavigate }) {
     return () => mm.revert();
   }, [activeProgressIndex]);
 
+  // Open at the top, or back at the card the visitor just closed
   useEffect(() => {
-    ScrollSmoother.get()?.scrollTop(0);
-    window.scrollTo(0, 0);
-  }, []);
+    const returnEvent = returnSlug ? GALLERY_EVENTS.find((ev) => ev.id === returnSlug) : null;
+    const card = returnEvent ? document.getElementById(`event-${returnEvent.indexLabel}`) : null;
+    if (!card) {
+      ScrollSmoother.get()?.scrollTop(0);
+      window.scrollTo(0, 0);
+      return undefined;
+    }
 
-  useEffect(() => {
-    ScrollSmoother.get()?.paused(Boolean(inspectedEvent));
-    return () => ScrollSmoother.get()?.paused(false);
-  }, [inspectedEvent]);
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      const smoother = ScrollSmoother.get();
+      if (smoother) {
+        smoother.scrollTo(card, false, 'center center');
+      } else {
+        card.scrollIntoView({ block: 'center' });
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [returnSlug]);
 
   const handleRulerJump = (indexLabel) => {
     const el = document.getElementById(`event-${indexLabel}`);
@@ -453,8 +434,8 @@ export default function GalleryPage({ onNavigate }) {
 
         {/* Row 1: Asymmetric pair on black canvas */}
         <section className="gallery-row gallery-row--top" aria-label="Events 01 and 02">
-          <EventCard event={event1} variant="dark" onInspect={handleInspect} extraClass="event-card--lead" />
-          <EventCard event={event2} variant="dark" onInspect={handleInspect} extraClass="event-card--stepped" />
+          <EventCard event={event1} variant="dark" onNavigate={onNavigate} extraClass="event-card--lead" />
+          <EventCard event={event2} variant="dark" onNavigate={onNavigate} extraClass="event-card--stepped" />
         </section>
 
         {/* Row 2: Signature Slanted Pink Band Spotlight (Event 03) */}
@@ -469,7 +450,7 @@ export default function GalleryPage({ onNavigate }) {
             <EventCard
               event={event3}
               variant="pink"
-              onInspect={handleInspect}
+              onNavigate={onNavigate}
               extraClass="event-card--spotlight"
               doodles={
                 <>
@@ -483,11 +464,11 @@ export default function GalleryPage({ onNavigate }) {
 
         {/* Row 3: Reversed Asymmetric pair on black canvas */}
         <section className="gallery-row gallery-row--bottom" aria-label="Events 04 and 05">
-          <EventCard event={event4} variant="dark" onInspect={handleInspect} extraClass="event-card--tall-left" />
+          <EventCard event={event4} variant="dark" onNavigate={onNavigate} extraClass="event-card--tall-left" />
           <EventCard
             event={event5}
             variant="dark"
-            onInspect={handleInspect}
+            onNavigate={onNavigate}
             extraClass="event-card--stepped"
             doodles={
               <img className="gallery-doodle gallery-doodle--triangle" src={doodleTriangle} alt="" aria-hidden="true" />
@@ -541,16 +522,6 @@ export default function GalleryPage({ onNavigate }) {
         </div>
       </section>
 
-      {inspectedEvent &&
-        createPortal(
-          <GalleryDossier
-            event={inspectedEvent}
-            totalCount={GALLERY_EVENTS.length}
-            onClose={handleCloseDossier}
-            onStep={handleStepDossier}
-          />,
-          document.body,
-        )}
     </main>
   );
 }

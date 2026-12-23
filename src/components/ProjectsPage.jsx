@@ -132,6 +132,14 @@ export default function ProjectsPage({ onNavigate }) {
                       style={{ objectPosition: panel.imagePosition }}
                       decoding="async"
                     />
+                    {/* Always-on title for touch / compact layouts, where the hover label can't show */}
+                    <span
+                      className={`manga-panel__caption manga-panel__caption--${panel.caption.side}`}
+                      style={{ '--cap-bottom': panel.caption.bottom }}
+                      aria-hidden="true"
+                    >
+                      {panel.title}
+                    </span>
                   </div>
 
                   <svg

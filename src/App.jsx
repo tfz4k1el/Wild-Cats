@@ -17,25 +17,56 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 const GalleryPage = lazy(() => import('./components/GalleryPage.jsx'));
 const ProjectsPage = lazy(() => import('./components/ProjectsPage.jsx'));
+const EventDetailPage = lazy(() => import('./components/EventDetailPage.jsx'));
 const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage.jsx'));
 
-function parseRouteFromHash() {
-  const hash = window.location.hash;
+const HOME_ROUTE = { page: 'home', detailSlug: null };
+
+// Returns the sub-page route for a "#/..." hash, or null for home / in-page anchors
+function matchSubPage(hash) {
+  if (!hash) return null;
   if (hash === '#/gallery') return { page: 'gallery', detailSlug: null };
   if (hash === '#/projects') return { page: 'projects', detailSlug: null };
   if (hash.startsWith('#/gallery/')) {
     const slug = hash.slice('#/gallery/'.length).replace(/\/+$/, '');
     if (slug) return { page: 'gallery-detail', detailSlug: slug };
   }
-  return { page: 'home', detailSlug: null };
+  if (hash.startsWith('#/projects/')) {
+    const slug = hash.slice('#/projects/'.length).replace(/\/+$/, '');
+    if (slug) return { page: 'event-detail', detailSlug: slug };
+  }
+  return null;
+}
+
+function parseRouteFromHash() {
+  return matchSubPage(window.location.hash) || HOME_ROUTE;
+}
+
+// Remembers which event sub-page the projects page was reached from, so it can reopen at that card
+function withReturnSlug(next, prev) {
+  return {
+    ...next,
+    returnSlug: next.page === 'projects' && prev?.page === 'event-detail' ? prev.detailSlug : null,
+  };
 }
 
 export default function App() {
   const [route, setRoute] = useState(parseRouteFromHash);
-  const { page, detailSlug } = route;
+  const { page, detailSlug, returnSlug } = route;
   const pendingAnchorRef = useRef(null);
   const appRef = useRef(null);
   const smootherRef = useRef(null);
+  const routeRef = useRef(route);
+
+  // Applies a route change once; returns false when already on that route
+  const goTo = useCallback((next) => {
+    const prev = routeRef.current;
+    if (prev.page === next.page && prev.detailSlug === next.detailSlug) return false;
+    const resolved = withReturnSlug(next, prev);
+    routeRef.current = resolved;
+    setRoute(resolved);
+    return true;
+  }, []);
 
   useStudioAnimations(appRef, page);
 
@@ -62,22 +93,22 @@ export default function App() {
 
   useEffect(() => {
     const hash = window.location.hash;
-    if (hash && hash !== '#/gallery' && hash !== '#/projects' && !hash.startsWith('#/gallery/')) {
+    if (hash && !matchSubPage(hash)) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
       window.scrollTo(0, 0);
     }
 
     const onHashChange = () => {
       const next = parseRouteFromHash();
-      setRoute(next);
-      if (next.page !== 'home') {
+      // Hash changes triggered by handleNavigate are already applied; only react to real route changes
+      if (goTo(next) && next.page !== 'home') {
         smootherRef.current?.scrollTop(0);
         window.scrollTo(0, 0);
       }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  }, [goTo]);
 
   const scrollToTarget = useCallback((target) => {
     const smoother = smootherRef.current || ScrollSmoother.get();
@@ -104,17 +135,12 @@ export default function App() {
     (target, event) => {
       event?.preventDefault();
 
-      if (target === '#/gallery' || target === '#/projects' || target?.startsWith('#/gallery/')) {
+      const subPage = matchSubPage(target);
+      if (subPage) {
         if (window.location.hash !== target) {
           window.location.hash = target;
         }
-        const nextRoute =
-          target === '#/gallery'
-            ? { page: 'gallery', detailSlug: null }
-            : target === '#/projects'
-              ? { page: 'projects', detailSlug: null }
-              : { page: 'gallery-detail', detailSlug: target.slice('#/gallery/'.length) };
-        setRoute(nextRoute);
+        goTo(subPage);
         smootherRef.current?.scrollTop(0);
         window.scrollTo(0, 0);
         return;
@@ -123,13 +149,13 @@ export default function App() {
       if (page !== 'home') {
         pendingAnchorRef.current = target;
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
-        setRoute({ page: 'home', detailSlug: null });
+        goTo(HOME_ROUTE);
         return;
       }
 
       scrollToTarget(target);
     },
-    [page, scrollToTarget],
+    [page, scrollToTarget, goTo],
   );
 
   useEffect(() => {
@@ -161,7 +187,7 @@ export default function App() {
   return (
     <div ref={appRef}>
       <BurstDefs />
-      <Header currentPage={page} onNavigate={handleNavigate} />
+      {page !== 'event-detail' && <Header currentPage={page} onNavigate={handleNavigate} />}
 
       <div id="smooth-wrapper">
         <div id="smooth-content">
@@ -171,7 +197,11 @@ export default function App() {
             </Suspense>
           ) : page === 'projects' ? (
             <Suspense fallback={<main className="gallery-page" />}>
-              <GalleryPage onNavigate={handleNavigate} />
+              <GalleryPage onNavigate={handleNavigate} returnSlug={returnSlug} />
+            </Suspense>
+          ) : page === 'event-detail' ? (
+            <Suspense fallback={<main className="event-detail" />}>
+              <EventDetailPage eventSlug={detailSlug} onNavigate={handleNavigate} />
             </Suspense>
           ) : page === 'gallery-detail' ? (
             <Suspense fallback={<main className="project-detail" />}>

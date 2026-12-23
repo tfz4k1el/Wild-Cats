@@ -32,6 +32,18 @@ export const GALLERY_EVENTS = [
     alt: 'Two Wild Catz artists on scaffolding and beside a ladder painting a hot pink and cobalt geometric mural under halogen lights in a warehouse',
     aspect: '4 / 3',
     layoutRole: 'lead-wide',
+    place: {
+      venue: 'Kissen Nagar Warehouse',
+      address: ['Loading Bay 02, Kissen Nagar No. 1', 'Thane West, Maharashtra'],
+      site: 'Disused textile godown with a raw block-and-concrete loading bay',
+      access: 'Nearest rail: Thane station, then a short auto ride',
+      mapsQuery: 'Kisan Nagar, Thane West',
+    },
+    shots: [
+      { caption: 'On the scaffold', x: 36, y: 36, zoom: 1.9 },
+      { caption: 'Roller pass', x: 68, y: 56, zoom: 1.9 },
+      { caption: 'Cans & dropcloths', x: 55, y: 92, zoom: 1.8 },
+    ],
     frame: {
       viewBox: '0 0 1000 750',
       wipeFromPolygon: 'polygon(0.8% 1.6%, 0.8% 1.6%, 0.4% 97.2%, 0.4% 97.2%)',
@@ -63,6 +75,18 @@ export const GALLERY_EVENTS = [
     alt: 'Wild Catz artist pulling a hot pink silkscreen print at a marker-tagged wooden table beside a rack of stenciled tees and hoodies',
     aspect: '3 / 4',
     layoutRole: 'step-tall',
+    place: {
+      venue: 'Chapel Road Garage',
+      address: ['Off Chapel Road, Ranwar', 'Bandra West, Mumbai'],
+      site: 'Stripped-back concrete garage set up with four live screen stations',
+      access: 'Nearest rail: Bandra station, then a short auto ride',
+      mapsQuery: 'Chapel Road, Bandra West, Mumbai',
+    },
+    shots: [
+      { caption: 'Spray-tag rack', x: 24, y: 48, zoom: 1.9 },
+      { caption: 'Hot-pink pull', x: 64, y: 64, zoom: 1.9 },
+      { caption: 'Tagged print table', x: 56, y: 80, zoom: 1.8 },
+    ],
     frame: {
       viewBox: '0 0 750 1000',
       wipeFromPolygon: 'polygon(1.4% 0.6%, 1.4% 0.6%, 0.6% 97.6%, 0.6% 97.6%)',
@@ -94,6 +118,18 @@ export const GALLERY_EVENTS = [
     alt: 'Corner Mumbai cafe at blue hour wrapped in a vibrant pink and teal comic character mural with warm light spilling onto wet pavement',
     aspect: '16 / 9',
     layoutRole: 'band-spotlight',
+    place: {
+      venue: 'Rampart Row Corner',
+      address: ['Rampart Row, Kala Ghoda', 'Fort, Mumbai'],
+      site: 'Wrap-around corner storefront with a painted parapet and rolled steel shutters',
+      access: 'Nearest rail: Churchgate or CSMT, then a short walk',
+      mapsQuery: 'Rampart Row, Kala Ghoda, Mumbai',
+    },
+    shots: [
+      { caption: 'Parapet panel', x: 44, y: 14, zoom: 1.9 },
+      { caption: 'Inside the bar', x: 38, y: 56, zoom: 1.9 },
+      { caption: 'Shutter art', x: 68, y: 52, zoom: 1.8 },
+    ],
     frame: {
       viewBox: '0 0 1600 900',
       wipeFromPolygon: 'polygon(0.6% 1.8%, 0.6% 1.8%, 1.1% 99.1%, 1.1% 99.1%)',
@@ -125,6 +161,18 @@ export const GALLERY_EVENTS = [
     alt: 'Brutalist concrete hall displaying a graffiti-tagged concrete plinth and three hand-painted pink and black skate decks under warm spotlights',
     aspect: '3 / 4',
     layoutRole: 'tall-left',
+    place: {
+      venue: 'Mathuradas Mill Compound',
+      address: ['Mill Hall, Mathuradas Mill Compound', 'Lower Parel, Mumbai'],
+      site: 'Brutalist board-formed concrete hall opened after hours',
+      access: 'Nearest rail: Lower Parel station, then a short walk',
+      mapsQuery: 'Mathuradas Mill Compound, Lower Parel, Mumbai',
+    },
+    shots: [
+      { caption: 'Tagged plinth', x: 50, y: 62, zoom: 1.8 },
+      { caption: 'Deck series', x: 82, y: 72, zoom: 1.9 },
+      { caption: 'After-hours floor', x: 14, y: 52, zoom: 1.9 },
+    ],
     frame: {
       viewBox: '0 0 750 1000',
       wipeFromPolygon: 'polygon(1.1% 1.8%, 1.1% 1.8%, 0.7% 99.1%, 0.7% 99.1%)',
@@ -156,6 +204,18 @@ export const GALLERY_EVENTS = [
     alt: 'Overhead angle of a paint-splattered studio worktable with sketchbooks, paint markers, pink and black hand-cut paper stencils, and open zines',
     aspect: '4 / 3',
     layoutRole: 'step-wide',
+    place: {
+      venue: 'Wild Catz Studio',
+      address: ['Rajesh Bhuwan, K B Patil Rd', 'Kissan Ngr No 1, Thane West'],
+      site: 'Our own paint tables, cleared for an open stencil and zine session',
+      access: 'Nearest rail: Thane station, then a short auto ride',
+      mapsQuery: 'K B Patil Road, Kisan Nagar, Thane West',
+    },
+    shots: [
+      { caption: 'Ink on paper', x: 24, y: 58, zoom: 1.9 },
+      { caption: 'Stencil cut', x: 78, y: 62, zoom: 1.9 },
+      { caption: 'Zine spreads', x: 46, y: 90, zoom: 1.8 },
+    ],
     frame: {
       viewBox: '0 0 1000 750',
       wipeFromPolygon: 'polygon(1.2% 0.7%, 1.2% 0.7%, 0.5% 98.8%, 0.5% 98.8%)',

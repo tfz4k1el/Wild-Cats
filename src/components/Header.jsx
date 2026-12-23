@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ALL_NAV_LINKS, NAV_LEFT_LINKS, NAV_RIGHT_LINKS } from '../data/navigation.js';
+import { InkCloseStrokes } from './SvgDefs.jsx';
 
 export default function Header({ currentPage = 'home', onNavigate }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -217,10 +218,7 @@ export default function Header({ currentPage = 'home', onNavigate }) {
           </g>
 
           <g className="nav-toggle__close" filter="url(#nav-ink-filter)">
-            <path className="nav-toggle__stroke nav-toggle__stroke--main" d="M 9 9 Q 23 22.5 39 35" pathLength="100" />
-            <path className="nav-toggle__stroke nav-toggle__stroke--dry" d="M 12 7.5 Q 25 20 36.5 33" pathLength="100" />
-            <path className="nav-toggle__stroke nav-toggle__stroke--main" d="M 39 8 Q 23 22 8 36" pathLength="100" />
-            <path className="nav-toggle__stroke nav-toggle__stroke--dry" d="M 41 10.5 Q 26 23.5 11 34.5" pathLength="100" />
+            <InkCloseStrokes strokeClass="nav-toggle__stroke" />
           </g>
         </svg>
       </button>

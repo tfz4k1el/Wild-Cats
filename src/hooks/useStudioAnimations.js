@@ -110,19 +110,6 @@ export function useStudioAnimations(scopeRef, page) {
         },
       );
 
-      const seeAllEl = document.querySelector('.see-all');
-      if (seeAllEl) {
-        const onSeeAllEnter = () => {
-          gsap.fromTo(
-            seeAllEl,
-            { clipPath: WIPE_LEFT_TO_RIGHT },
-            { clipPath: WIPE_OPEN, duration: 0.38, ease: 'expo.out', clearProps: 'clipPath' },
-          );
-        };
-        seeAllEl.addEventListener('mouseenter', onSeeAllEnter);
-        seeAllEl.addEventListener('focus', onSeeAllEnter);
-      }
-
       // Let's Talk banner: top-to-bottom box wipe + left-to-right typography wipe
       gsap.fromTo(
         '.talk__box',
